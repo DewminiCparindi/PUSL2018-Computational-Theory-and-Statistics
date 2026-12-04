@@ -3,8 +3,12 @@ import os
 import math
 from statistics import mean, multimode
 
-from monte_carlo_engine import simulate_arrows
-
+if __package__:
+    from .monte_carlo_engine import simulate_arrows
+    from .probability import estimate_pi
+else:
+    from monte_carlo_engine import simulate_arrows
+    from probability import estimate_pi
 
 SIMULATION_SIZES = [1000, 10000, 100000, 1000000]
 
@@ -30,7 +34,7 @@ def run_experiments():
 
             hits, misses = simulate_arrows(n, RADIUS)
 
-            estimated_pi = (4 * hits) / (n * RADIUS ** 2)
+            estimated_pi = estimate_pi(hits, n, RADIUS)
 
             results.append({
 
@@ -75,13 +79,7 @@ def calculate_summary(results):
 
         average = mean(raw_values)
 
-        mode_values = [
-
-            round(value, 3)
-
-            for value in raw_values
-
-        ]
+        mode_values = raw_values
 
         modes = multimode(mode_values)
 
