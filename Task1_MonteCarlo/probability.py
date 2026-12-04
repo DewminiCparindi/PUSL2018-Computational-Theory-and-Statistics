@@ -1,6 +1,9 @@
-
 import math
-from monte_carlo_engine import simulate_arrows
+
+if __package__:
+    from .monte_carlo_engine import simulate_arrows
+else:
+    from monte_carlo_engine import simulate_arrows
 
 
 
