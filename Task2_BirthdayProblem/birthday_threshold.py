@@ -13,6 +13,29 @@ def calculate_probability(group_size):
     return probability_shared
 
 
+import random
+
+def simulate_probability(group_size, trials=100000):
+
+    shared_groups = 0
+
+    for trial in range(trials):
+
+        birthdays = []
+
+        for person in range(group_size):
+
+            birthday = random.randint(1, DAYS_IN_YEAR)
+
+            birthdays.append(birthday)
+
+        if len(birthdays) != len(set(birthdays)):
+
+            shared_groups += 1
+
+    return shared_groups / trials
+
+
 
 def find_threshold():
 
@@ -42,10 +65,18 @@ if __name__ == "__main__":
 
     print("\nProbability comparison:")
 
-    for n in range(threshold_size - 3, threshold_size + 3):
+    print("\nEXACT VS SIMULATED PROBABILITY")
 
-        probability = calculate_probability(n)
+for n in range(threshold_size - 3, threshold_size + 3):
 
-        print("People:", n,
-              "| Shared birthday probability:",
-              round(probability * 100, 2), "%")
+    exact_probability = calculate_probability(n)
+
+    simulated_probability = simulate_probability(n)
+
+    print("\nPeople:", n)
+
+    print("Exact probability:",
+          round(exact_probability * 100, 2), "%")
+
+    print("Simulated probability:",
+          round(simulated_probability * 100, 2), "%")
