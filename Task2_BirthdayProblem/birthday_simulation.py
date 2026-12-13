@@ -5,10 +5,10 @@ TOTAL_TRIALS = 500
 DAYS_IN_YEAR = 365
 
 #Generate random birthdays for one group
-def generate_birthdays():
+def generate_birthdays(group_size=GROUP_SIZE):
     birthdays = []
 
-    for person in range(GROUP_SIZE):
+    for person in range(group_size):
         birthday = random.randint(1, DAYS_IN_YEAR)
         birthdays.append(birthday)
 
@@ -17,17 +17,20 @@ def generate_birthdays():
 #Checking shared birthdays
 def has_shared_birthday(birthdays):
     return len(birthdays) != len(set(birthdays))
+def generate_simulation_results(group_size=GROUP_SIZE, trials=TOTAL_TRIALS):
+    results = []
 
-#Run birthday simulation
+    for trial in range(trials):
+        birthdays = generate_birthdays(group_size)
+        results.append(int(has_shared_birthday(birthdays)))
+
+    return results
+
+
+# Run birthday simulation
 def run_simulation():
-    shared_groups = 0
-
-    for trial in range(TOTAL_TRIALS):
-        birthdays = generate_birthdays()
-
-        if has_shared_birthday(birthdays):
-            shared_groups += 1
-
+    results = generate_simulation_results()
+    shared_groups = sum(results)
     estimated_probability = shared_groups / TOTAL_TRIALS
 
     print("Birthday Problem Simulation")
