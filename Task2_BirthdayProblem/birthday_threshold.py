@@ -43,7 +43,7 @@ def find_threshold():
 
         probability = calculate_probability(group_size)
 
-        if probability >= THRESHOLD:
+        if probability > THRESHOLD:
 
             return group_size, probability
 
@@ -67,16 +67,16 @@ if __name__ == "__main__":
 
     print("\nEXACT VS SIMULATED PROBABILITY")
 
-for n in range(threshold_size - 3, threshold_size + 3):
+    for n in range(threshold_size - 3, threshold_size + 3):
 
-    exact_probability = calculate_probability(n)
+        exact_probability = calculate_probability(n)
 
-    simulated_probability = simulate_probability(n)
+        simulated_probability = simulate_probability(n)
 
-    print("\nPeople:", n)
+        print("\nPeople:", n)
 
-    print("Exact probability:",
+        print("Exact probability:",
           round(exact_probability * 100, 2), "%")
 
-    print("Simulated probability:",
+        print("Simulated probability:",
           round(simulated_probability * 100, 2), "%")
