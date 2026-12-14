@@ -15,10 +15,11 @@
 The `birthday_analysis.py` module was developed to perform statistical analysis, probability comparison, Excel export, spreadsheet formatting and graphical visualization.
 
 The implementation reuses the exact probability function developed by Member 5.
+The analysis module has been integrated with Member 6's birthday simulation engine to process 500 actual Monte Carlo simulation trials.
 
 ## 3. Generated Outputs
 
-- birthday_test_results.xlsx
+- birthday_simulation_results.xlsx
 - frequency_chart.png
 - probability_comparison.png
 - birthday_threshold.png
@@ -43,6 +44,19 @@ The Excel workbook contains four worksheets:
 | Percentage error | 2.5040% |
 
 Controlled test data was used to verify the analysis functions independently of the simulation engine. These values are not actual Monte Carlo simulation results.
+### 4.1 Actual Simulation Results
+
+| Measurement | Result |
+|---|---:|
+| Total trials | 500 |
+| Shared birthday outcomes | 261 |
+| No shared birthday outcomes | 239 |
+| Estimated probability | 52.20% |
+| Exact probability | 50.7297% |
+| Absolute error | 0.014703 |
+| Percentage error | 2.8982% |
+
+These results were obtained using Member 6's Monte Carlo simulation engine and exported to the final simulation workbook.
 
 ## 5. Unit Testing
 
@@ -65,9 +79,11 @@ Failed: 0
 
 ## 6. Integration Status
 
-The analysis and visualization functions have been implemented and tested using controlled test data.
+The analysis and visualization functions have been successfully integrated with Member 6's simulation engine. The actual simulation workbook and relevant graphs have been regenerated using 500 simulation trials.
 
-Final integration with Member 6's simulation engine and Member 7's threshold analysis remains pending. Actual simulation results must be used to regenerate the final Excel workbook and relevant graphs.
+The theoretical threshold graph identifies 23 as the minimum group size required to exceed a 50% probability, consistent with Member 7's threshold analysis.
+
+All six unit tests and module import checks passed successfully. The generated workbook was also verified to contain 500 valid simulation outcomes.
 
 ## 7. Technologies Used
 

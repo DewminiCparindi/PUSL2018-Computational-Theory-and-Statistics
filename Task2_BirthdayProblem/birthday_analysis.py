@@ -1,5 +1,9 @@
-from birthday_exact import prob_shared
-
+if __package__:
+    from .birthday_exact import prob_shared
+    from .birthday_simulation import generate_simulation_results
+else:
+    from birthday_exact import prob_shared
+    from birthday_simulation import generate_simulation_results
 import pandas as pd
 from pathlib import Path
 import matplotlib.pyplot as plt
@@ -48,7 +52,7 @@ def export_to_excel(results, analysis, comparison):
     output_folder = Path(__file__).resolve().parent / "results"
     output_folder.mkdir(exist_ok=True)
 
-    output_file = output_folder / "birthday_test_results.xlsx"
+    output_file = output_folder / "birthday_simulation_results.xlsx"
 
     trial_table = pd.DataFrame({
         "Trial": range(1, len(results) + 1),
@@ -94,7 +98,7 @@ def create_charts(analysis, comparison):
     plt.figure(figsize=(8, 5))
     plt.bar(outcomes, frequencies, color=["steelblue", "orange"])
 
-    plt.title("Birthday Outcome Frequency - Test Data")
+    plt.title("Birthday Outcome Frequency - Simulation Results")
     plt.xlabel("Birthday Outcome")
     plt.ylabel("Number of Trials")
     plt.tight_layout()
@@ -124,7 +128,7 @@ def create_charts(analysis, comparison):
 
     plt.bar_label(bars, fmt="%.2f%%", padding=3)
 
-    plt.title("Birthday Probability Comparison - Test Data")
+    plt.title("Birthday Probability Comparison - Simulation Results")
     plt.ylabel("Probability (%)")
     plt.ylim(0, 100)
     plt.tight_layout()
@@ -191,7 +195,7 @@ def create_charts(analysis, comparison):
 
 def format_excel():
     output_folder = Path(__file__).resolve().parent / "results"
-    output_file = output_folder / "birthday_test_results.xlsx"
+    output_file = output_folder / "birthday_simulation_results.xlsx"
 
     workbook = load_workbook(output_file)
 
@@ -219,8 +223,8 @@ def format_excel():
         # Freeze the header row
         sheet.freeze_panes = "A2"
 
-        # Identify controlled test data
-        sheet["F1"] = "CONTROLLED TEST DATA"
+        # Identify actual simulation data
+        sheet["F1"] = "ACTUAL SIMULATION DATA"
         sheet["F1"].font = Font(bold=True, color="C00000")
 
     # Format probability values
@@ -242,7 +246,7 @@ def format_excel():
 
     chart_sheet["A2"] = "Statistical Analysis and Visualization"
 
-    chart_sheet["A3"] = "First two graphs use controlled test data."
+    chart_sheet["A3"] = "First two graphs use actual results from 500 simulation trials."
     chart_sheet["A3"].font = Font(
         bold=True, color="C00000"
     )
@@ -278,11 +282,10 @@ def format_excel():
     print("\nExcel formatting completed successfully.")    
 
 if __name__ == "__main__":
-    # Controlled test data, not actual simulation results
-    test_results = [1] * 260 + [0] * 240
+    # Generate actual results from 500 birthday simulation trials
+    simulation_results = generate_simulation_results()
 
-    analysis = analyse_results(test_results)
-
+    analysis = analyse_results(simulation_results)
     for key, value in analysis.items():
         print(f"{key}: {value}")
 
@@ -295,6 +298,6 @@ if __name__ == "__main__":
     for key, value in comparison.items():
         print(f"{key}: {value}")
 
-    export_to_excel(test_results, analysis, comparison)
+    export_to_excel(simulation_results, analysis, comparison)
     create_charts(analysis, comparison)
     format_excel()
