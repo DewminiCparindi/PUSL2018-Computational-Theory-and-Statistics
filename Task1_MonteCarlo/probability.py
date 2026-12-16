@@ -16,7 +16,7 @@ SQUARE_AREA = 4
 
 
 
-#  THEORETICAL HIT PROBABILITY
+#Theoratical Hit Probabilty
 
 
 def calculate_hit_probability(radius):
@@ -32,7 +32,8 @@ def calculate_hit_probability(radius):
 
 
 
-#  SIMULATED HIT PROBABILITY
+
+#Simulated Hit Probability
 
 
 def calculate_simulated_probability(hits, total_arrows):
@@ -47,7 +48,8 @@ def calculate_simulated_probability(hits, total_arrows):
 
 
 
-#  PI ESTIMATION
+
+#Pi Estimation
 
 
 def estimate_pi(hits, total_arrows, radius):
@@ -67,7 +69,7 @@ def estimate_pi(hits, total_arrows, radius):
 
 
 
-#  ABSOLUTE ERROR
+# Absolute Error
 
 
 def calculate_absolute_error(estimated_pi):
@@ -75,9 +77,7 @@ def calculate_absolute_error(estimated_pi):
     return abs(ACTUAL_PI - estimated_pi)
 
 
-
-#  PERCENTAGE ERROR
-
+#Percentage Error
 
 def calculate_percentage_error(estimated_pi):
 
@@ -89,7 +89,10 @@ def calculate_percentage_error(estimated_pi):
 
 
 
-#  COMPARE THEORETICAL AND SIMULATED RESULTS
+
+
+
+#Compared Theoratical and Simulation Results
 
 
 def compare_probabilities(hits, total_arrows, radius):
@@ -106,7 +109,8 @@ def compare_probabilities(hits, total_arrows, radius):
 
 
 
-#  COMPLETE MATHEMATICAL ANALYSIS
+
+#Complete Mathematical Analyse
 
 def analyse_simulation(hits, misses, radius):
 
@@ -139,13 +143,14 @@ def analyse_simulation(hits, misses, radius):
 
 
 
-# 8. DISPLAY RESULTS
+
+#Display Results
 
 def display_results(results, radius):
 
-    print("\n==========================================")
+    print("\n****************")
     print("MEMBER 2 - PROBABILITY & PI ESTIMATION")
-    print("==========================================")
+    print("****************")
 
     print("\nSIMULATION RESULTS")
 
@@ -181,35 +186,28 @@ def display_results(results, radius):
         "%"
     )
 
-    print("==========================================")
+   
 
-
-
-# 9. MAIN PROGRAM
+#Main Program
 
 def main():
 
-    # Simulation settings
     total_arrows = 10000
     radius = 1.0
 
-    # Reuse Member 1's simulation engine
     hits, misses = simulate_arrows(
         total_arrows,
         radius
     )
 
-    # Perform mathematical calculations
     results = analyse_simulation(
         hits,
         misses,
         radius
     )
 
-    # Display results
     display_results(results, radius)
 
 
 if __name__ == "__main__":
-
     main()
